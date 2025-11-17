@@ -225,8 +225,99 @@ test_plan:
   test_all: true
   test_priority: "high_first"
 
+  - task: "Hero Section Updates"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/public/businesscard.html"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test updated hero section with 'Joakim Landqvist' name display, 'FOUNDER SKYLAND AI SYSTEM' title, and proper styling/positioning"
+
+  - task: "Parallax Background Layer"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/public/businesscard.html"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test fixed background layer visibility, animated gradient background (black to gray), grid overlay animation, and parallax movement animation (20s cycle)"
+
+  - task: "Glass Content Layer"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/public/businesscard.html"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test glassmorphism effect, backdrop-filter blur functionality, semi-transparent white background (rgba 0.92 opacity), box-shadow on content layer, and content readability"
+
+  - task: "Snap Scroll Functionality"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/public/businesscard.html"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test scroll snap on mobile (390x844) and desktop (1280x800), verify sections snap to viewport boundaries, and check snap-section class implementation"
+
+  - task: "Layer Separation and Z-Index Management"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/public/businesscard.html"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to verify background layer (z-index: 0) is behind content layer (z-index: 1), test language switch positioning, and verify all interactive elements work on glass layer"
+
+  - task: "Animation Performance"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/public/businesscard.html"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to verify animations are smooth, check no performance issues with parallax, and test scrolling fluidity with snap functionality"
+
+metadata:
+  created_by: "testing_agent"
+  version: "2.0"
+  test_sequence: 2
+
+test_plan:
+  current_focus:
+    - "Hero Section Updates"
+    - "Parallax Background Layer"
+    - "Glass Content Layer"
+    - "Snap Scroll Functionality"
+    - "Layer Separation and Z-Index Management"
+    - "Animation Performance"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
 agent_communication:
     - agent: "testing"
     - message: "Starting comprehensive testing of digital business card. Will test mobile/desktop responsiveness, language switching, interactive elements, design validation, Convai widget, and accessibility. Testing URL: https://digicard-ai.preview.emergentagent.com/businesscard.html"
     - agent: "testing"
     - message: "✅ TESTING COMPLETED SUCCESSFULLY: All 7 tasks passed comprehensive testing. Digital business card works perfectly on mobile (390x844) and desktop (1280x800). Language switching (SV/EN) functions flawlessly, all interactive elements work, design matches specifications, ElevenLabs Convai widget loads properly, and accessibility standards are met. No critical issues found. Ready for production use."
+    - agent: "testing"
+    - message: "🔄 STARTING NEW FEATURE TESTING: Updated business card with new parallax background, glass content layer, hero section updates, and snap scroll functionality. Testing 6 new high-priority features plus existing functionality verification."
