@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Skyland AI System - AI automation för småföretag och konsulter">
+    <title>Skyland AI System - Digital Visitkort</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ffffff;
+            border: 1px solid #b0b0b0;
+            border-radius: 20px;
+            padding: 4px;
+            display: flex;
+            gap: 4px;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #666666;
+            cursor: pointer;
+            border-radius: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: #000000;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #b0b0b0;
+            width: 100%;
+        }
+
+        .hero {
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .portrait {
+            width: 180px;
+            height: 180px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin: 0 auto 32px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .subheading {
+            font-size: 18px;
+            color: #333333;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #ffffff;
+            background-color: #000000;
+            border: 2px solid #ffffff;
+            border-radius: 12px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 0 1px #000000;
+            min-width: 140px;
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.8), 0 0 0 1px #000000;
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-align: center;
+            letter-spacing: -0.3px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        ul li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #666666;
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        .contact-info {
+            text-align: center;
+        }
+
+        .contact-link {
+            display: block;
+            font-size: 16px;
+            color: #000000;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .convai-container {
+            margin-top: 24px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        elevenlabs-convai {
+            width: 100%;
+            display: block;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 48px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .subheading {
+                font-size: 20px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .portrait {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="lang-switch">
+        <button class="lang-btn active" onclick="switchLanguage('sv')" id="sv-btn">SV</button>
+        <button class="lang-btn" onclick="switchLanguage('en')" id="en-btn">EN</button>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero section">
+            <img src="https://images.unsplash.com/photo-1581065178047-8ee15951ede6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MzM5NDY0NXww&ixlib=rb-4.1.0&q=85" alt="Portrait" class="portrait">
+            <h1 data-sv="AI som frigör tid och tar bort dina manuella moment" data-en="AI that frees up time and removes your manual tasks">AI som frigör tid och tar bort dina manuella moment</h1>
+            <p class="subheading" data-sv="Jag hjälper företag jobba smartare genom enkel och snabb automation" data-en="I help businesses work smarter through simple and fast automation">Jag hjälper företag jobba smartare genom enkel och snabb automation</p>
+            <div class="button-group">
+                <a href="tel:+46000000000" class="btn" data-sv="Ring" data-en="Call">Ring</a>
+                <a href="mailto:info@skylandai.se" class="btn" data-sv="Skicka e-post" data-en="Send email">Skicka e-post</a>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Presentation Section -->
+        <section class="section">
+            <p class="text-center" data-sv="Jag bygger praktiska AI lösningar för småföretag och konsulter." data-en="I build practical AI solutions for small businesses and consultants.">Jag bygger praktiska AI lösningar för småföretag och konsulter.</p>
+            <p class="text-center" data-sv="Jag tar bort manuella steg och gör arbetet snabbare och enklare." data-en="I remove manual steps and make work faster and simpler.">Jag tar bort manuella steg och gör arbetet snabbare och enklare.</p>
+            <p class="text-center" data-sv="Allt anpassas efter hur du jobbar." data-en="Everything is adapted to how you work.">Allt anpassas efter hur du jobbar.</p>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Services Section -->
+        <section class="section">
+            <h2 data-sv="Det här löser jag åt dig" data-en="This is what I solve for you">Det här löser jag åt dig</h2>
+            <ul>
+                <li data-sv="Automatiserar arbetsflöden" data-en="Automates workflows">Automatiserar arbetsflöden</li>
+                <li data-sv="Skapar AI agenter för kundkontakt" data-en="Creates AI agents for customer contact">Skapar AI agenter för kundkontakt</li>
+                <li data-sv="Bygger röst och chattassistenter" data-en="Builds voice and chat assistants">Bygger röst och chattassistenter</li>
+                <li data-sv="Kopplar ihop system som N8N Airtable och OpenAI" data-en="Connects systems like N8N Airtable and OpenAI">Kopplar ihop system som N8N Airtable och OpenAI</li>
+                <li data-sv="Förenklar interna processer" data-en="Simplifies internal processes">Förenklar interna processer</li>
+            </ul>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Cost Analysis Section -->
+        <section class="section">
+            <p data-sv="Manuellt arbete kostar mer än du tror." data-en="Manual work costs more than you think.">Manuellt arbete kostar mer än du tror.</p>
+            <p data-sv="5–10 timmar i veckan på småuppgifter blir 250–500 timmar per år." data-en="5–10 hours per week on small tasks becomes 250–500 hours per year.">5–10 timmar i veckan på småuppgifter blir 250–500 timmar per år.</p>
+            <p data-sv="Det är 1–2 månader av din tid som försvinner." data-en="That's 1–2 months of your time disappearing.">Det är 1–2 månader av din tid som försvinner.</p>
+            <p data-sv="Den tiden borde gå till affären och inte administration." data-en="That time should go to business and not administration.">Den tiden borde gå till affären och inte administration.</p>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Benefits Section -->
+        <section class="section">
+            <p data-sv="Dina flöden rullar själva" data-en="Your workflows run themselves">Dina flöden rullar själva</p>
+            <p data-sv="Kommunikation svaras automatiskt" data-en="Communication is answered automatically">Kommunikation svaras automatiskt</p>
+            <p data-sv="Ingen dubbelinput" data-en="No double input">Ingen dubbelinput</p>
+            <p data-sv="Inga manuella steg" data-en="No manual steps">Inga manuella steg</p>
+            <p data-sv="Du lägger tiden på rätt saker" data-en="You spend time on the right things">Du lägger tiden på rätt saker</p>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- How to Start Section -->
+        <section class="section text-center">
+            <p data-sv="Ett kort samtal" data-en="A short conversation">Ett kort samtal</p>
+            <p data-sv="En konkret lösning" data-en="A concrete solution">En konkret lösning</p>
+            <p data-sv="Du sparar tid direkt" data-en="You save time immediately">Du sparar tid direkt</p>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Dana AI Assistant Section -->
+        <section class="section">
+            <h2 data-sv="Prata med Dana" data-en="Talk to Dana">Prata med Dana</h2>
+            <p class="text-center" data-sv="Dana är min AI assistent." data-en="Dana is my AI assistant.">Dana är min AI assistent.</p>
+            <p class="text-center" data-sv="Hon vet hur jag jobbar och vad jag erbjuder." data-en="She knows how I work and what I offer.">Hon vet hur jag jobbar och vad jag erbjuder.</p>
+            <p class="text-center" data-sv="Ställ en fråga direkt här." data-en="Ask a question right here.">Ställ en fråga direkt här.</p>
+            <div class="convai-container">
+                <elevenlabs-convai agent-id="TDgRNcUoUC1GHVKK0bHH"></elevenlabs-convai>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Contact Section -->
+        <section class="section">
+            <h2 data-sv="Kontakt" data-en="Contact">Kontakt</h2>
+            <div class="contact-info">
+                <a href="tel:+46000000000" class="contact-link">+46 000 000 000</a>
+                <a href="mailto:info@skylandai.se" class="contact-link">info@skylandai.se</a>
+                <a href="https://www.linkedin.com/company/skylandai" target="_blank" rel="noopener noreferrer" class="contact-link">LinkedIn</a>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p data-sv="Byggd med AI." data-en="Built with AI.">Byggd med AI.</p>
+            <p data-sv="Ett exempel på vad jag hjälper dig skapa." data-en="An example of what I help you create.">Ett exempel på vad jag hjälper dig skapa.</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+
+    <script>
+        function switchLanguage(lang) {
+            const elements = document.querySelectorAll('[data-sv]');
+            
+            elements.forEach(element => {
+                if (lang === 'sv') {
+                    element.textContent = element.getAttribute('data-sv');
+                } else {
+                    element.textContent = element.getAttribute('data-en');
+                }
+            });
+
+            // Update active button
+            document.getElementById('sv-btn').classList.toggle('active', lang === 'sv');
+            document.getElementById('en-btn').classList.toggle('active', lang === 'en');
+
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+        }
+
+        // Set initial language to Swedish
+        document.addEventListener('DOMContentLoaded', function() {
+            switchLanguage('sv');
+        });
+    </script>
+</body>
+</html>
