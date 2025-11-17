@@ -322,10 +322,25 @@
                 width: 200px;
                 height: 200px;
             }
+
+            .founder-name {
+                font-size: 26px;
+            }
+
+            .founder-title {
+                font-size: 15px;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Parallax Background Layer -->
+    <div class="parallax-bg">
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Glass Content Layer -->
+    <div class="content-wrapper">
     <div class="lang-switch">
         <button class="lang-btn active" onclick="switchLanguage('sv')" id="sv-btn">SV</button>
         <button class="lang-btn" onclick="switchLanguage('en')" id="en-btn">EN</button>
